@@ -52,6 +52,10 @@ The repository includes `geckit-plugin.json` and a prebuilt `index.mjs` at its r
 - Text correction uses a temporary native session with all tools denied, then removes it.
 - Image input, native goals, remote control, SSH execution and browser selection are unavailable. Existing MCP status and connect/disconnect controls use OpenCode.
 
+## Provider icon
+
+Small monochrome outline based on the [official Ollama mark](https://github.com/ollama/ollama/blob/main/docs/ollama-logo.svg).
+
 ## Development and checks
 
 ### Logs

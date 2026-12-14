@@ -1,3 +1,4 @@
+import manifest from '../geckit-plugin.json' with { type: 'json' }
 import { realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { resolve } from 'node:path'
@@ -44,7 +45,8 @@ export function create(context = {}, { transport = new OpenCodeTransport() } = {
   }
   const missing = (error) => error.status === 404
   const provider = {
-    id: family, family, name: 'OpenCode + Ollama', shortName: 'Ollama', icon: 'opencode-llama',
+    id: family, family, name: 'OpenCode + Ollama', shortName: 'Ollama', icon: manifest.provider.icon,
+    iconPath: manifest.provider.iconPath,
     browser: 'none', loginCommand: 'opencode auth login', planName: '',
     localOnly: true, available: true, subscriptionOnly: false, images: false,
     remoteControl: false, nativeGoals: false, idleMs: 10 * 60_000, waitForExit: true,

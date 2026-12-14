@@ -1,3 +1,24 @@
+// geckit-plugin.json
+var geckit_plugin_default = {
+  apiVersion: 1,
+  entry: "index.mjs",
+  provider: {
+    id: "plugin:opencode-llama",
+    family: "plugin:opencode-llama",
+    name: "OpenCode + Ollama",
+    shortName: "Ollama",
+    icon: "ollama",
+    iconPath: "M4.8 14.5c-.3-1.1-.3-2.4.2-3.4-1.3-1.3-1.5-3.2-.2-4.6-.3-2.3 0-4.9 1-5 .8-.1 1.1 1.8 1.3 3.7a4 4 0 0 1 1.8 0c.2-1.9.5-3.8 1.3-3.7 1 .1 1.3 2.7 1 5 1.3 1.4 1.1 3.3-.2 4.6.5 1 .5 2.3.2 3.4M6.2 8h.01M9.8 8h.01M8 8.9c.7 0 1.2.4 1.2.8s-.5.8-1.2.8-1.2-.4-1.2-.8.5-.8 1.2-.8Z",
+    browser: "none",
+    loginCommand: "opencode auth login",
+    planName: "",
+    resumeCommand: "opencode --session {id}",
+    localOnly: true,
+    instructions: "own",
+    source: "https://github.com/anetrebskii/geckit-opencode-llama"
+  }
+};
+
 // src/provider.mjs
 import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
@@ -906,7 +927,8 @@ function create(context = {}, { transport = new OpenCodeTransport() } = {}) {
     family,
     name: "OpenCode + Ollama",
     shortName: "Ollama",
-    icon: "opencode-llama",
+    icon: geckit_plugin_default.provider.icon,
+    iconPath: geckit_plugin_default.provider.iconPath,
     browser: "none",
     loginCommand: "opencode auth login",
     planName: "",
